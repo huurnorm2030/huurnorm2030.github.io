@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huurnorm 2030</title>
+<meta name="claude:search" content="Gratis check voor verhuurders in Vlaanderen: kies het type woning en het EPC-label en zie of de woning vanaf 2030, 2035 en 2040 nog verhuurd mag worden. Het resultaat staat op een gekleurde EPC-labelschaal van A+ tot F met de minimumnorm per jaar. Onderaan een wachtlijst voor een rekenmodel renoveren, verkopen of anders beleggen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday money tool for small landlords: calm, exact, trustworthy
+   IDEA the Flemish EPC certificate: its coloured arrow scale from A+ to F
+   PICTURE the label ladder, the reader's label marked, the legal minimum per year drawn across it
+   COLOUR white ground, deep ink, the EPC greens to reds as the only colour
+   TYPE Archivo 800 for titles and the verdict, Inter for text
+   LAYOUT laptop: questions left, ladder and verdict right; phone: title, questions, verdict, ladder */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10161b);--ink:light-dark(#10212b,#e8eef2);--mut:light-dark(#566872,#9fb0ba);--line:light-dark(#dde4e8,#2a363e);--panel:light-dark(#f4f7f8,#17212a);--ok:#1f8a4c;--bad:#d4372c;--warn:#e98a15}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:0}
+.brand{font:800 20px/1 Archivo,sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.brand i{display:block;width:26px;height:18px;background:linear-gradient(90deg,#1f8a4c 0 33%,#ffcc00 33% 66%,#d4372c 66%);clip-path:polygon(0 0,82% 0,100% 50%,82% 100%,0 100%)}
+.top span{color:var(--mut);font-size:14px}
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
+h1{font-size:clamp(32px,4.4vw,50px);margin:0 0 14px}
+.lead{color:var(--mut);margin:0 0 26px;max-width:34em}
+fieldset{border:0;padding:0;margin:0 0 24px}
+legend{font-weight:600;margin-bottom:10px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.seg button,.labs button{font:inherit;font-weight:600;min-height:48px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer;padding:8px 12px;line-height:1.25}
+.seg button small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.seg button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.labs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.labs button{padding:0;color:#10212b;border-color:transparent;font-family:Archivo,sans-serif;font-size:18px}
+.labs button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.nolab{margin-top:10px;font:inherit;font-size:15px;background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;padding:6px 0;min-height:44px}
+.nolab[aria-pressed=true]{color:var(--ink);font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2b7fd6;outline-offset:2px}
+.res{background:var(--panel);border-radius:16px;padding:clamp(18px,2.4vw,28px)}
+.verdict{font-size:clamp(26px,3vw,36px);margin:0 0 6px}
+.sub{margin:0 0 20px;color:var(--mut)}
+.count{display:inline-block;font:800 15px/1 Archivo,sans-serif;padding:7px 10px;border-radius:999px;margin-bottom:14px;color:#fff;white-space:nowrap}
+.lad{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 118px;align-items:center;gap:10px;min-height:34px}
+.bar{height:34px;color:#10212b;font:800 17px/34px Archivo,sans-serif;padding-left:10px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);transition:filter .2s}
+.row.you .bar{box-shadow:inset 0 0 0 3px #10212b}
+.tags{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:2px 6px;white-space:nowrap;background:var(--bg)}
+.you-tag{font-size:12px;font-weight:700;white-space:nowrap}
+.years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+.yr{border-radius:10px;padding:10px 12px;background:var(--bg);border:1px solid var(--line)}
+.yr b{display:block;font:800 22px/1.1 Archivo,sans-serif}
+.yr span{font-size:14px;white-space:nowrap}
+@media(max-width:420px){.yr{padding:8px;font-size:14px}.yr span{font-size:13px}}
+.yr.no{border-color:var(--bad)}.yr.no span{color:var(--bad);font-weight:600}
+.yr.ok span{color:var(--ok);font-weight:600}
+.note{font-size:14px;color:var(--mut);margin:14px 0 0}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.labs button{font-size:16px}.row{grid-template-columns:minmax(0,1fr) 76px}}
+</style>
+<header class="band top"><div class="in" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;width:100%"><div class="brand"><i></i>Huurnorm 2030</div><span>Gratis check voor verhuurders in Vlaanderen</span></div></header>
+
+<main class="band" style="padding-top:18px">
+<div class="in tool">
+  <section aria-labelledby="h1">
+    <h1 id="h1">Mag je huurwoning na 2030 nog verhuurd worden?</h1>
+    <p class="lead">Vanaf 1 januari 2030 hoort een minimaal EPC-label bij de Vlaamse woningkwaliteitsnormen. Haalt je woning het niet, dan krijg je geen conformiteitsattest en mag je ze niet meer verhuren. Twee vragen en je weet waar je staat.</p>
+    <fieldset>
+      <legend>1. Wat voor woning is het?</legend>
+      <div class="seg" id="type">
+        <button type="button" data-v="rij" aria-pressed="true">Appartement of rijwoning<small>gesloten bebouwing</small></button>
+        <button type="button" data-v="open" aria-pressed="false">Halfopen of open<small>vrijstaande woning</small></button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>2. Welk label staat op het EPC?</legend>
+      <div class="labs" id="labs"></div>
+      <button type="button" class="nolab" id="nolab" aria-pressed="false">Geen EPC, of een EPC van vóór 2019 zonder label</button>
+    </fieldset>
+  </section>
+
+  <section class="res" aria-live="polite" aria-labelledby="verdict">
+    <span class="count" id="count"></span>
+    <h2 class="verdict" id="verdict"></h2>
+    <p class="sub" id="sub"></p>
+    <div class="lad" id="lad"></div>
+    <div class="years" id="years"></div>
+    <p class="note" id="extra"></p>
+  </section>
+</div>
+</main>
+
+<style>
+.dark{background:#10212b;color:#e8eef2}
+:root[data-theme=dark] .dark{background:#0b1217}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.cols h3{font-size:21px;margin:0 0 8px}
+.cols p{margin:0;color:#c3d0d8}
+.dark h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 26px;max-width:22em}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dark" aria-labelledby="h-wat">
+<div class="in">
+  <h2 id="h-wat">Wat je moet weten, kort</h2>
+  <div class="cols">
+    <div><h3>Wat de norm vraagt</h3><p>Appartementen en rijwoningen: label D vanaf 2030 en label C vanaf 2035. Halfopen en open woningen: label E vanaf 2030, D vanaf 2035 en C vanaf 2040.</p></div>
+    <div><h3>Wat er gebeurt als het niet lukt</h3><p>Een te zwak label telt als gebrek bij het woningkwaliteitsonderzoek. De woning kan ongeschikt verklaard worden, je krijgt geen conformiteitsattest en je mag ze niet langer verhuren.</p></div>
+    <div><h3>Wat niet hetzelfde is</h3><p>De renovatieplicht geldt voor wie een woning met label E of F koopt of geschonken krijgt: label D binnen zes jaar. De huurnorm geldt voor elke verhuurde woning, ook als je ze al lang bezit.</p></div>
+  </div>
+</div>
+</section>
+
+<style>
+.offer{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.offer h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 14px}
+.offer ul{padding-left:20px;margin:16px 0 0}.offer li{margin-bottom:8px}
+.card{border:1.5px solid var(--ink);border-radius:16px;padding:clamp(18px,2.4vw,28px)}
+.price{font:800 clamp(40px,5vw,56px)/1 Archivo,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.price small{font:500 16px Inter,sans-serif;color:var(--mut);letter-spacing:0}
+label.f{display:block;font-weight:600;margin:16px 0 6px}
+input[type=email],select{width:100%;font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.go{display:flex;align-items:center;justify-content:center;text-decoration:none;width:100%;margin-top:16px;min-height:52px;font:700 17px Archivo,sans-serif;border:0;border-radius:10px;background:var(--ink);color:var(--bg);cursor:pointer}
+.msg{font-size:14px;margin:12px 0 0;color:var(--mut)}
+@media(max-width:860px){.offer{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" aria-labelledby="h-offer">
+<div class="in offer">
+  <div>
+    <h2 id="h-offer">Renoveren, verkopen of anders beleggen?</h2>
+    <p>Als je woning de norm niet haalt, moet je kiezen. Het rekenmodel zet de drie keuzes naast elkaar met de cijfers van jouw pand: huur, kosten van de werken, verkoopwaarde en wat je geld elders opbrengt.</p>
+    <ul>
+      <li>Je eigen cijfers in een rekenblad, met het rendement van elke keuze per jaar.</li>
+      <li>Welke werken meestal het meest opleveren voor je label, en in welke volgorde.</li>
+      <li>Een tijdlijn tot je deadline, met wanneer je een aannemer en een nieuw EPC nodig hebt.</li>
+    </ul>
+  </div>
+  <form class="card" id="wl" novalidate>
+    <div class="price">€29 <small>eenmalig, bij de lancering</small></div>
+    <p class="msg" style="margin-top:8px">Schrijf je in op de wachtlijst. Je krijgt één mail zodra het rekenmodel klaar is, en je betaalt pas als je het wilt.</p>
+    <label class="f" for="mail">E-mailadres</label>
+    <input type="email" id="mail" autocomplete="email" placeholder="naam@voorbeeld.be" required>
+    <label class="f" for="aantal">Hoeveel woningen verhuur je?</label>
+    <select id="aantal"><option>1 woning</option><option>2 of 3 woningen</option><option>4 of meer</option></select>
+    <a class="go" id="go" href="https://tally.so/r/RWz5V9">Zet me op de wachtlijst</a>
+    <p class="msg" id="wl-msg" role="status"></p>
+  </form>
+</div>
+</section>
+
+<style>
+.foot{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.foot .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.foot p{margin:0 0 8px}
+@media(max-width:760px){.foot .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band foot">
+<div class="in">
+  <div>
+    <p><strong style="color:var(--ink)">Over Huurnorm 2030.</strong> Gemaakt door een vastgoedmakelaar aan de kust, die deze vraag elke week van verhuurders krijgt. Onafhankelijk: geen bank, geen aannemer, geen overheid.</p>
+    <p>Privacy: de check bewaart je antwoorden alleen in je eigen browser. Schrijf je je in op de wachtlijst, dan gebruiken we je e-mailadres alleen om je over het rekenmodel te mailen. Uitschrijven kan altijd. Het formulier draait bij Tally.</p>
+    <p>Dit is een eerste inschatting, geen juridisch advies. De regels kunnen nog veranderen. Bij twijfel beslist het woningkwaliteitsonderzoek van je gemeente.</p>
+  </div>
+  <div>
+    <p>Bronnen, nagekeken in december 2026:</p>
+    <p><a href="https://www.vlaanderen.be/bouwen-wonen-en-energie/veilig-gezond-en-kwaliteitsvol-wonen/woningkwaliteitsnormen/minimaal-epc-label-vanaf-2030">Vlaanderen.be: minimaal EPC-label vanaf 2030</a><br>
+    <a href="https://www.vlaanderen.be/lokaal-woonbeleid/nieuws/energienorm-in-de-minimale-woningkwaliteitsnormen">Vlaanderen.be: energienorm in de woningkwaliteitsnormen</a><br>
+    <a href="https://www.vlaanderen.be/bouwen-wonen-en-energie/huren-en-verhuren/huurprijs-en-huurwaarborg/huurprijsindexatie-met-correctiefactoren">Vlaanderen.be: huurprijsindexatie met correctiefactoren</a></p>
+  </div>
+</div>
+</footer>
+
+<script>
+{
+/* Wachtlijst: zet hier de link van je gratis formulier (bv. Tally). Leeg = nog niet gekoppeld. */
+const WACHTLIJST = "https://tally.so/r/RWz5V9";
+const L = ["A+","A","B","C","D","E","F"];
+const COL = {"A+":"#0b7a3e","A":"#2f9e44","B":"#8cc63f","C":"#d7df23","D":"#ffcc00","E":"#f7941d","F":"#e5332a"};
+const NORM = {rij:[[2030,"D"],[2035,"C"],[2040,"C"]], open:[[2030,"E"],[2035,"D"],[2040,"C"]]};
+const st = {type:"rij", lab:"E"};
+try{ const s = JSON.parse(localStorage.getItem("huurnorm") || "{}"); if (NORM[s.type]) st.type = s.type; if (L.includes(s.lab) || s.lab === "geen") st.lab = s.lab; }catch(e){}
+const $ = id => document.getElementById(id);
+const rank = l => L.indexOf(l);
+function today(){ const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+function days(y){ return Math.round((new Date(y,0,1) - today()) / 864e5); }
+function nl(n){ return n.toLocaleString("nl-BE"); }
+
+$("labs").innerHTML = L.map(l => `<button type="button" data-l="${l}" style="background:${COL[l]}" aria-label="Label ${l}">${l}</button>`).join("");
+
+function render(){
+  document.querySelectorAll("#type button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === st.type));
+  document.querySelectorAll("#labs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === st.lab));
+  $("nolab").setAttribute("aria-pressed", st.lab === "geen");
+  try{ localStorage.setItem("huurnorm", JSON.stringify(st)); }catch(e){}
+  const norm = NORM[st.type], geen = st.lab === "geen";
+  const fail = geen ? null : norm.find(([y,m]) => rank(st.lab) > rank(m));
+  const typeTxt = st.type === "rij" ? "appartement of rijwoning" : "halfopen of open woning";
+  const cnt = $("count");
+  if (geen){
+    cnt.textContent = "Eerst een EPC nodig"; cnt.style.background = "#566872";
+    $("verdict").textContent = "Zonder geldig EPC-label kun je niets aantonen.";
+    $("sub").textContent = "Een EPC is al verplicht wanneer je verhuurt, en een EPC van vóór 2019 heeft nog geen label van A+ tot F. Laat een nieuw EPC opmaken door een energiedeskundige: dan weet je pas echt waar je staat.";
+  } else if (fail){
+    const d = days(fail[0]);
+    cnt.textContent = d > 0 ? `Nog ${nl(d)} dagen tot 1 januari ${fail[0]}` : `Sinds 1 januari ${fail[0]}`; cnt.style.background = "var(--bad)";
+    $("verdict").textContent = `Vanaf ${fail[0]} mag deze woning niet meer verhuurd worden.`;
+    $("sub").textContent = `Een ${typeTxt} heeft vanaf ${fail[0]} minstens label ${fail[1]} nodig. Met label ${st.lab} haal je dat niet zonder renovatie.`;
+  } else {
+    cnt.textContent = "In orde tot minstens 2040"; cnt.style.background = "var(--ok)";
+    $("verdict").textContent = "Deze woning haalt de norm, ook na 2040.";
+    $("sub").textContent = `Met label ${st.lab} voldoet een ${typeTxt} aan elke stap die nu vastligt. Hou je EPC geldig: het is tien jaar geldig.`;
+  }
+  $("lad").innerHTML = L.map(l => {
+    const ys = [...new Set(norm.filter(([y,m]) => m === l).map(([y]) => y))];
+    const w = 46 + rank(l) * 9;
+    const you = l === st.lab;
+    return `<div class="row${you ? " you" : ""}"><div class="bar" style="width:${w}%;background:${COL[l]}">${l}</div><div class="tags">${you ? `<span class="you-tag">jouw woning</span>` : ""}${ys.length ? `<span class="tag">norm vanaf ${ys[0]}</span>` : ""}</div></div>`;
+  }).join("");
+  $("years").innerHTML = norm.map(([y,m]) => {
+    const ok = !geen && rank(st.lab) <= rank(m);
+    return `<div class="yr ${geen ? "" : ok ? "ok" : "no"}"><b>${y}</b>label ${m}<br><span>${geen ? "onbekend" : ok ? "in orde" : "niet in orde"}</span></div>`;
+  }).join("");
+  $("extra").textContent = (st.lab === "E" || st.lab === "F")
+    ? "Let ook op de huur: de Vlaamse Regering kondigde aan dat je de huur van een woning met label E of F vanaf 2028 niet meer mag indexeren. Die regel is nog niet definitief."
+    : (st.lab === "D" ? "Loopt je huurcontract al van vóór 1 oktober 2022? Dan indexeer je bij label D, E of F nu al met een correctiefactor." : "");
+}
+
+$("type").addEventListener("click", e => { const b = e.target.closest("button"); if (b){ st.type = b.dataset.v; render(); } });
+$("labs").addEventListener("click", e => { const b = e.target.closest("button"); if (b){ st.lab = b.dataset.l; render(); } });
+$("nolab").addEventListener("click", () => { st.lab = "geen"; render(); });
+/* De knop is een gewone link naar het Tally-formulier, met het e-mailadres en de antwoorden van de check erbij. */
+function wlUrl(){ const m = $("mail").value.trim(); const q = {email:m, woningen:$("aantal").value, type:st.type, label:st.lab}; return WACHTLIJST + "?" + Object.keys(q).filter(k => q[k]).map(k => k + "=" + encodeURIComponent(q[k])).join("&"); }
+function syncWl(){ $("go").href = wlUrl(); }
+["input","change"].forEach(ev => $("wl").addEventListener(ev, syncWl));
+document.addEventListener("click", syncWl, true);
+$("go").addEventListener("click", e => {
+  syncWl();
+  const m = $("mail").value.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){ e.preventDefault(); $("wl-msg").textContent = "Vul een geldig e-mailadres in."; $("mail").focus(); }
+  else $("wl-msg").textContent = "Je gaat naar het inschrijfformulier. Bevestig daar met Verzenden.";
+});
+$("wl").addEventListener("submit", e => { e.preventDefault(); $("go").click(); });
+render();
+}
+</script>
+</body>
+</html>
