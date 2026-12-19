@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://huurnorm.be/sitemap.xml
