@@ -44,7 +44,7 @@ a{color:inherit}
 .brand{font:800 20px/1 Archivo,sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
 .brand img{display:block;width:30px;height:30px;padding:3px;background:#fff;border-radius:7px;object-fit:contain}
 .top span{color:var(--mut);font-size:14px}
-.site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;font-size:14px;font-weight:600}.site-nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.site-nav a:hover{text-decoration:underline}.site-nav a[aria-current=page]{color:var(--ok)}.brand{text-decoration:none}.research-banner{padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--panel);display:flex;align-items:center;justify-content:space-between;gap:20px}.research-banner h2{margin:0 0 8px;font-size:clamp(23px,3vw,30px)}.research-banner p{margin:0;color:var(--mut);max-width:45em}.research-cta{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;font-weight:700;background:#16673b;color:#fff;text-decoration:none;border-radius:10px}.research-cta:hover{background:#11532f}@media(max-width:680px){.research-banner{display:block}.research-cta{margin-top:16px;width:100%}}
+.site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;font-size:14px;font-weight:600}.site-nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.site-nav a:hover{text-decoration:underline}.site-nav a[aria-current=page]{color:var(--ok)}.brand{text-decoration:none}.result-column{min-width:0}.research-banner{margin-top:16px;padding:clamp(18px,2.4vw,24px);border-radius:16px;background:#10212b;color:#fff}.research-banner h2{margin:0 0 8px;font-size:clamp(21px,2.6vw,27px)}.research-banner p{margin:0 0 16px;color:#e8eef2;max-width:45em}.research-cta{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:12px 16px;font-weight:700;background:#ffcc00;color:#10212b;text-decoration:none;border:2px solid transparent;border-radius:10px;gap:8px;line-height:1.35}.research-cta:hover{background:#ffde55;text-decoration:underline}.research-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
 h1{font-size:clamp(32px,4.4vw,50px);margin:0 0 14px}
 .lead{color:var(--mut);margin:0 0 26px;max-width:34em}
@@ -103,6 +103,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2b7f
     </fieldset>
   </section>
 
+  <div class="result-column">
   <section class="res" aria-live="polite" aria-labelledby="verdict">
     <span class="count" id="count"></span>
     <h2 class="verdict" id="verdict"></h2>
@@ -111,8 +112,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2b7f
     <div class="years" id="years"></div>
     <p class="note" id="extra"></p>
   </section>
+  <section class="research-banner" aria-labelledby="h-research">
+    <h2 id="h-research">Help Huurnorm verbeteren</h2>
+    <p>Welke hulp heb jij nodig als verhuurder? Deel je mening in één minuut, vrijblijvend en zonder contactgegevens.</p>
+    <a class="research-cta" href="/marktonderzoek/">Geef je mening in 1 minuut <span aria-hidden="true">→</span></a>
+  </section>
+  </div>
 </div>
-<div class="in" style="margin-top:32px"><section class="research-banner" aria-labelledby="h-research"><div><h2 id="h-research">Denk mee over Huurnorm Pro</h2><p>Welke hulp heb jij nodig bij attesten, renovatie en toekomstige regels? Geef ons in één minuut jouw mening. Gratis, vrijblijvend en zonder contactgegevens.</p></div><a class="research-cta" href="/marktonderzoek/">Neem deel aan de bevraging</a></section></div>
 </main>
 
 <style>
